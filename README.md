@@ -8,7 +8,7 @@ An interactive computational exploration of fractal electromagnetic resonance in
 
 ## Status: 🟡 Complete (exploratory tool — not formally validated)
 
-**This experiment is finished, not abandoned.** It shipped its full result set in one publication and reached its intended scope: 7 hypotheses tested honestly, with negative and undecided results reported as such. A 2026-10-05 math audit corrected several engines: H2 (chirality) moved from falsified to inconclusive, and H6 (stochastic resonance) from plausible to inconclusive, now tested with positive and negative controls. H7 (Schumann alignment, p=0.183) stays not significant. There is no open backlog. If you find it sitting still, that stillness is *done*, not neglect.
+**This experiment is finished, not abandoned.** It shipped its full result set in one publication and reached its intended scope: 7 hypotheses tested honestly, with negative and undecided results reported as such. A 2026-10-05 math audit corrected several engines: H2 (chirality) moved from falsified to inconclusive, and H6 (stochastic resonance) from plausible to inconclusive, now tested with positive and negative controls. H7 (Schumann alignment, p=0.183) stays not significant. A 2026-12-05 cross-check against the lab's later re-run (PG-023) found a few sentences that overstated what the energy result shows and a stale figure receipt; both are fixed. Open items left: H2's modes sit at 10<sup>14</sup>&ndash;10<sup>15</sup> Hz, far from the MHz&ndash;GHz claim it is named for, and the energy figure assumes 1 &micro;m microtubules.
 
 It remains 🟡 (an exploratory **toy**, not a validated result) by design. It has **not** formally passed the Brokenbranch Lab validation gate (the "Four Tests" — reproduced, externally checked, pre-registered, and survives adversarial review). Promoting it to 🟢 would require, at minimum:
 
@@ -58,7 +58,7 @@ Monte Carlo runs use a fixed seed (`20260906`, mulberry32, `DEFAULT_SEED` in `ph
 |---|---|---|
 | H1: Fractal Coherent Amplification | Plausible | Regular lattice beats fractal |
 | H2: Chirality Creates Triplets | Inconclusive | With all modes counted, the helix's triplet count sits inside a matched random-splitting null (was "Falsified" before the 2026-10-05 audit) |
-| H3: Scale Invariance | Consistent | Tautological (model tests model) |
+| H3: Boundary Dominates Bulk | Consistent | Tautological (model tests model) |
 | H4: Temporal Cascade | Consistent | Expected from oscillator structure |
 | H5: Pitch Angle Optimality | Inconclusive | Parameter-dependent (55% robust) |
 | H6: Noise-Fueled Resonance | Inconclusive (not demonstrated at the model's drive) | Fair test: driven slowly (f = 0.01), the same double well peaks at noise D = 0.40, close to the D* = 0.45 where the Kramers escape rate matches the drive; but at the model's own drive (0.7 to 1.4), across noise D = 0.2 to 7.5, no frequency met the criterion (an interior peak at least 3x a run with no signal; each peak came in at about 1x), so stochastic resonance is not demonstrated there. |

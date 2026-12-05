@@ -75,7 +75,7 @@
     <section class="wp-section" id="abstract">
       <h2><span class="sec-num">1.</span> Abstract</h2>
       <p>We present a client-side computational framework of 10 physics engines that test hypotheses about electromagnetic resonance in microtubule structures, based on findings reported by Bandyopadhyay et al. (2020, 2022). The framework uses 4th-order Runge-Kutta integration for coupled oscillator dynamics, Monte Carlo sampling for statistical validation, Berry phase accumulation for coherent amplification analysis, Euler-Maruyama stochastic differential equations for noise-driven resonance, and energy budget calculations for biophysical feasibility.</p>
-      <p>Of seven hypotheses tested, one is <span class="emphasis">plausible</span> (fractal coherent amplification), two are <span class="emphasis">consistent</span> but tautological (boundary dominance, temporal cascade), three are <span class="emphasis">inconclusive</span> (chirality creating triplets, pitch angle optimality, stochastic resonance at the model's drive), and one is <span class="emphasis">unvalidated</span> (Schumann alignment, p=0.183). A 2026-10-05 math audit moved H2 from falsified and H6 from plausible to inconclusive. Meta-analysis reveals that simpler ordered structures match or exceed the fractal pattern's coherent amplification, and that active MHz oscillation exceeds a neuron's energy budget by ~40x, constraining any valid mechanism to a passive one.</p>
+      <p>Of seven hypotheses tested, one is <span class="emphasis">plausible</span> (fractal coherent amplification), two are <span class="emphasis">consistent</span> but tautological (boundary dominance, temporal cascade), three are <span class="emphasis">inconclusive</span> (chirality creating triplets, pitch angle optimality, stochastic resonance at the model's drive), and one is <span class="emphasis">unvalidated</span> (Schumann alignment, p=0.183). A 2026-10-05 math audit moved H2 from falsified and H6 from plausible to inconclusive. Meta-analysis reveals that simpler ordered structures match or exceed the fractal pattern's coherent amplification, and that active MHz oscillation exceeds a neuron's energy budget by ~40x, which rules out actively driven oscillation. It does not show that a passive mechanism works.</p>
       <p>This is an exploratory computational tool, not peer-reviewed research. Its value lies in sharpening the questions that laboratory experiments must answer.</p>
     </section>
 
@@ -118,7 +118,7 @@
       <h3><span class="sec-num">3.3</span> Relevant Theoretical Frameworks</h3>
       <p><strong>Berry Phase:</strong> When a quantum (or classical wave) system is transported around a closed loop in parameter space, it acquires a geometric phase &Phi; = &pi;(1 &minus; cos &alpha;) per circuit, where &alpha; is the solid angle subtended [3]. In helical structures, this produces cumulative phase shifts that can lead to constructive or destructive interference.</p>
       <p><strong>Stochastic Resonance:</strong> A counterintuitive phenomenon in nonlinear bistable systems where an intermediate level of noise maximizes the signal-to-noise ratio. First described by Benzi et al. (1981) and extensively reviewed by Gammaitoni et al. (1998) [4]. SR has been observed in biological systems including mechanoreceptors, neural networks, and ion channels.</p>
-      <p><strong>CISS Effect:</strong> Chiral molecules and structures can selectively filter electron spin, producing spin-polarized currents with amplification factors of 50&ndash;1000x compared to achiral systems [5]. This provides a potential physical mechanism for the large amplification factors claimed.</p>
+      <p><strong>CISS Effect:</strong> Chiral molecules and structures can selectively filter electron spin, producing spin-polarized currents [5]. Whether this could supply the large amplification factors claimed is not tested here.</p>
     </section>
 
     <!-- ============ 4. METHODOLOGY ============ -->
@@ -156,15 +156,13 @@ dv_slow/dt = -&omega;_slow&sup2; x_slow - &gamma;_slow &omega;_slow v_slow + k_f
 
       <h3><span class="sec-num">4.3</span> Engine 2: Stochastic Resonance</h3>
       <p><strong>Purpose:</strong> Test whether noise enhances the signal in the fractal resonator.</p>
-      <p><strong>Method:</strong> Euler-Maruyama integration of a bistable potential. The H6 test reads the two-state output sign(x), the standard stochastic-resonance observable, and runs a slow-drive positive control alongside the native drives:</p>
+      <p><strong>Method:</strong> Split-step integration of a bistable potential (the exact flow of x &minus; x&sup3;, then drive and noise; plain Euler-Maruyama overflows at large noise). The H6 test reads the two-state output sign(x), the standard stochastic-resonance observable, and runs a slow-drive positive control alongside the native drives:</p>
       <div class="equation" tabindex="0">dx_i/dt = x_i - x_i&sup3; + A cos(&omega;_i t) + D &eta;(t)</div>
       <p>where &omega;<sub>i</sub> is the mode's frequency relative to its triplet centre (0.7, 1.0 or 1.4), D is noise amplitude, &eta; is Gaussian white noise.</p>
       <p><strong>Parameters:</strong></p>
       <ul class="param-list">
-        <li>Native drives 0.7, 1.0 and 1.4 relative to the triplet centre (every scale normalises to these), 70 periods; control drive f = 0.01, 20 periods; dt = 0.05; 40 trials per point; noise D from 0.2 to 1.7 in 12 steps; Kramers rate r<sub>K</sub>(D) = (&radic;2/2&pi;)&middot;e<sup>&minus;1/(2D&sup2;)</sup></li>
-        <li>Noise amplitude D: sweep from 0.01 to 4.01 in 16 steps</li>
+        <li>Native drives 0.7, 1.0 and 1.4 relative to the triplet centre (every scale normalises to these), 70 periods, 40 trials per point, 14 noise levels D from 0.2 to 7.5, each beside a no-signal (A = 0) run; control drive f = 0.01, 20 periods, noise D from 0.2 to 1.7 in 12 steps; dt = 0.05; Kramers rate r<sub>K</sub>(D) = (&radic;2/2&pi;)&middot;e<sup>&minus;1/(2D&sup2;)</sup></li>
         <li>Signal amplitude A: 0.3 (sub-threshold)</li>
-        <li>500 trials per noise level (Monte Carlo), 10,000 steps of dt = 0.01 each</li>
       </ul>
       <p><strong>Output:</strong> SNR vs. noise curve for each mode, optimal noise level, peak SNR ratio.</p>
 
@@ -193,7 +191,8 @@ Chiral:  f_mn = (c/2&pi;) &radic;((m&pi;/L)&sup2; + ((n + m tan &alpha;)/R)&sup2
         <li>R = 12.5 nm (outer radius), L = 200 nm (typical segment)</li>
         <li>&alpha; = 0&deg; (achiral) vs. 12&deg; (3-start helix pitch)</li>
         <li>c = 0.01c to 0.5c (effective speed, dielectric medium)</li>
-        <li>Mode indices: m = 1..6, n = 0..12</li>
+        <li>Mode indices: m = 1..6, n = &minus;12..12 (degenerate &plusmn;n pairs counted once)</li>
+        <li>Resulting mode band: about 1&times;10<sup>14</sup> to 5&times;10<sup>15</sup> Hz, far above the MHz&ndash;GHz band of the reported triplets, so H2 tests the mode-splitting logic, not those measured peaks</li>
       </ul>
       <p><strong>Output:</strong> Resonance spectra for both geometries, triplet clustering metric.</p>
 
@@ -279,7 +278,7 @@ Combined score:      &eta;(&alpha;) &middot; exp(-25 &middot; r&sup2;),  r = dis
       <h2><span class="sec-num">5.</span> Results</h2>
 
       <h3><span class="sec-num">5.1</span> H1: Fractal Coherent Amplification &mdash; <span class="verdict plausible">Plausible</span></h3>
-      <p>The Berry phase model produces coherent amplification of approximately 17.7x for the 36 fractal modes, compared to a random phase ensemble mean of approximately 5.3x (the Rayleigh expectation &radic;(&pi;N/4); the &radic;36 = 6 rule of thumb overstates it) and a theoretical maximum of 36x at perfect alignment. The amplification ratio exceeds 2.0, confirming that the specific phase arrangement is non-random.</p>
+      <p>The Berry phase model produces coherent amplification of approximately 17.7x for the 36 fractal modes, compared to a random phase ensemble mean of approximately 5.3x (the Rayleigh expectation &radic;(&pi;N/4); the &radic;36 = 6 rule of thumb overstates it) and a theoretical maximum of 36x at perfect alignment. The amplification ratio exceeds 2.0. That is expected rather than a finding: the 36 phases are set from the reported pattern, so any fixed arrangement that is not random-looking will beat the random mean.</p>
       <p>However, Engine 9 (Alternative Structure Comparator) reveals that this is not unique to the fractal pattern. A regular lattice with half-circle phase sweep achieves approximately 22.9, compared to the fractal's approximately 17.7. The fractal arrangement is good &mdash; but not the best available ordered structure.</p>
       <div class="wp-callout">
         <strong>Key insight:</strong> The fractal structure amplifies more than random or non-nested helical arrangements, but less than a simple regular lattice. The specific triplet-of-triplet pattern is not uniquely optimal for coherent amplification.
@@ -359,7 +358,7 @@ Combined score:      &eta;(&alpha;) &middot; exp(-25 &middot; r&sup2;),  r = dis
         <tr><td>Golden spiral</td><td class="mono">~0.8</td><td>7</td></tr>
       </table>
       <div class="wp-callout">
-        <strong>Key finding:</strong> The fractal pattern ranks 3rd out of 7. It outperforms random (~5.4) and non-nested helical (~5.4) by more than 3x, confirming that the fractal nesting adds real coherence. But a simple regular lattice (~22.9) beats it. The fractal structure is not uniquely optimal &mdash; any ordered phase arrangement produces coherent amplification.
+        <strong>Key finding:</strong> The fractal pattern ranks 3rd out of 7. It outperforms random (~5.4) and non-nested helical (~5.4) by more than 3x, confirming that the fractal nesting adds real coherence. But a simple regular lattice (~22.9) beats it. The fractal structure is not uniquely optimal. Order alone is not enough either: the golden-angle spiral (~0.8) and the harmonic cavity (~5.2) are ordered and do no better than random.
       </div>
 
       <h3><span class="sec-num">6.3</span> Energy Budget (Engine 10)</h3>
@@ -373,7 +372,7 @@ Combined score:      &eta;(&alpha;) &middot; exp(-25 &middot; r&sup2;),  r = dis
         <tr><td>Thermal noise (kT/2 at 37&deg;C)</td><td class="mono">2.14 &times; 10<sup>-21</sup> J; E<sub>conf</sub> = 2.3 kT</td><td>Undetermined &mdash; needs an attempt rate and barrier</td></tr>
       </table>
       <div class="wp-callout critical">
-        <strong>Hard constraint:</strong> Active MHz oscillation of even 1% of tubulin dimers requires roughly 40x the total energy budget of a neuron. This rules out actively-driven oscillation and constrains any valid mechanism to a passive one. Whether thermal noise (kT/2 at 37&deg;C, with E<sub>conf</sub> = 2.3 kT) could drive switching at the needed rate requires an attempt frequency and barrier the model does not specify, and thermal kicks are incoherent in any case.
+        <strong>Hard constraint:</strong> Active MHz oscillation of even 1% of tubulin dimers requires roughly 40x the total energy budget of a neuron. This rules out actively-driven oscillation. It does not establish a passive mechanism: a later re-check found a tubulin dimer in water overdamped at MHz&ndash;GHz frequencies (quality factor about 2&times;10<sup>&minus;5</sup> at 1 MHz). Whether thermal noise (kT/2 at 37&deg;C, with E<sub>conf</sub> = 2.3 kT) could drive switching at the needed rate requires an attempt frequency and barrier the model does not specify, and thermal kicks are incoherent in any case.
       </div>
     </section>
 
@@ -383,7 +382,7 @@ Combined score:      &eta;(&alpha;) &middot; exp(-25 &middot; r&sup2;),  r = dis
 
       <h3>What the Model Actually Shows</h3>
       <p>The only positive finding that survives the audit is coherent amplification (H1), and it is not specific to the fractal pattern. Stochastic resonance (H6) is not demonstrated at the model's drive, and the chirality test (H2) cannot decide.</p>
-      <p>Coherent amplification (H1) is mathematically real but not uniquely associated with the fractal structure. The key insight from Engine 9 is that <span class="highlight">order itself &mdash; any ordered phase arrangement &mdash; produces amplification</span>. The fractal pattern is one of many structures that would work.</p>
+      <p>Coherent amplification (H1) is mathematically real but not uniquely associated with the fractal structure. The key insight from Engine 9 is that <span class="highlight">some ordered phase arrangements amplify and some do not</span>: a regular lattice beats the fractal pattern, while the golden-angle spiral falls below random. The fractal pattern is one of several structures that would work.</p>
 
       <h3>The Tautology Problem</h3>
       <p>Two of the seven hypotheses (H3, H4) are structurally tautological: the model confirms its own mathematical assumptions. This is not a flaw in the code &mdash; it's a fundamental limitation of testing a model against itself. These results show internal consistency, not independent evidence for the biological claims.</p>
@@ -392,7 +391,7 @@ Combined score:      &eta;(&alpha;) &middot; exp(-25 &middot; r&sup2;),  r = dis
       <p>H2 was the headline falsification until the audit showed the test had dropped half the modes. With them restored and a matched null added, the result is inconclusive: the helix produces triplets, but no more than random degeneracy splitting does. The origin of the triplet-of-triplet pattern remains unexplained, and settling it needs a better clustering measure than gap counting.</p>
 
       <h3>The Energy Constraint</h3>
-      <p>Engine 10's energy budget analysis provides the hardest quantitative constraint: any mechanism involving active tubulin oscillation at MHz frequencies is energetically implausible. This does not rule out microtubule resonance entirely, but it constrains the mechanism to passive/thermal rather than active/metabolic. Stochastic resonance (H6) naturally fits this constraint, as it is driven by thermal noise.</p>
+      <p>Engine 10's energy budget analysis provides the hardest quantitative constraint: any mechanism involving active tubulin oscillation at MHz frequencies is energetically implausible. This does not rule out microtubule resonance entirely, but it rules out active/metabolic driving. A passive or thermal mechanism is not shown either: stochastic resonance (H6) is not demonstrated at the model's drive, and a rigid tubulin dimer in water is overdamped at these frequencies.</p>
 
       <h3>Scope Boundary</h3>
       <p>This is not experimental evidence. No amount of computational modeling can substitute for direct electromagnetic spectroscopy of microtubules. The value of this framework is in sharpening the predictions that experiments must test and identifying which claims are mathematically plausible, which are trivially self-confirming, and which fail basic physical constraints.</p>

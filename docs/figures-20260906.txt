@@ -1,7 +1,7 @@
 Microtubule Resonance Simulator — figure receipt
 physics.js: ../physics.js (repo root)
 seed: 20260906 (mulberry32) [DEFAULT_SEED]
-node: v22.22.2
+node: v22.23.5
 
 == Hypothesis verdicts (HypothesisRunner.testH1..H7) ==
 H1: plausible
@@ -12,24 +12,26 @@ H1: plausible
     Max possible (perfect alignment): 36
     Coherence efficiency: 49.1% of max
     Amplification above sqrt(N): 2.95x
-H2: falsified
-    Chiral triplet clusters: 0
+H2: inconclusive
+    Verdict at 12°, M6, N12: supported
+    Same verdict across pitch 10-14° and 3 mode cutoffs: 2/9 (not robust → inconclusive)
+    Chiral triplet clusters: 16
     Achiral triplet clusters: 1
-    Chiral cluster score: 0.000
+    Chiral cluster score: 0.162
     Achiral cluster score: 0.023
-    Triplet advantage: -2.3%
-    Chiral size dist: {"1":36,"2":13,"4":4}
+    Triplet advantage: 13.8%
+    Chiral size dist: {"1":64,"2":19,"3":16}
     Achiral size dist: {"1":34,"2":1,"3":1,"4":1,"5":1,"6":5}
 H3: consistent
     Length range: 50nm to 1000nm (20x)
-    Score at 50nm: 0.098
-    Score at 1000nm: 0.000
-    Scaling ratio: 0.00x (linear would be 20x)
+    Score at 50nm: 0.088
+    Score at 1000nm: 0.048
+    Scaling ratio: 0.54x (linear would be 20x)
     Verdict basis: Sub-linear = boundary
 H4: consistent
-    Fast 50% response time: 3.0 us
-    Slow 50% response time: 84.0 us
-    Phase lead (fast→slow): 81.0 us
+    Fast 50% response time: 2.4 us
+    Slow 50% response time: 82.0 us
+    Phase lead (fast→slow): 79.6 us
     Expected: ~250 us (Bandyopadhyay)
     Fast max amplitude: 0.2410
     Slow max amplitude: 1.272e-3
@@ -41,20 +43,19 @@ H5: inconclusive
     Angle difference: 8.0 deg
     Peak combined score: 0.1049
     Berry phase at peak: 0.0077
-H6: plausible
-    Optimal noise level: 4.010
-    Peak SNR: 0.0017
-    SNR at zero noise: 0.0002
-    SNR at max noise: 0.0017
-    Peak/baseline ratio: 9.42x
-    Has clear peak: No
+H6: inconclusive
+    Control (slow drive f=0.01) peak: D=0.4 (Kramers matching predicts D*=0.454), ratio 1.183
+    Control finds SR: Yes: the method detects stochastic resonance
+    Native drive (0.7, 1.0, 1.4), D 0.2-7.5: no tested frequency met the interior-peak and 3x-baseline criterion (ratio to baseline at each peak: 1.0, 1.0, 1.0)
+    Native vs control peak: 3.1e-3x
+    Kramers matching at native drive: no solution within the Kramers approximation (needs w/pi >= 1.4; the approximation tops out at 0.225)
 H7: unvalidated
-    Schumann matches: 4/5 at 5% threshold
+    Schumann matches: 4/5 within a factor of 1.122 (-10.9% / +12.2%)
     Thermal (5-6 THz) match: No
     Monte Carlo p-value: 0.1830 ✗ not significant
     Random mean matches: 2.58 ± 1.02
     Percentile: 81.7%
-    Match details: 7.83 Hz → 7.00 Hz (MATCH); 14.3 Hz → 14.00 Hz (MATCH); 20.8 Hz → 21.00 Hz (MATCH); 27.3 Hz → 30.00 Hz (MATCH); 33.8 Hz → 30.00 Hz (95%)
+    Match details: 7.83 Hz → 7.00 Hz (10.6% off, MATCH); 14.3 Hz → 14.00 Hz (2.1% off, MATCH); 20.8 Hz → 21.00 Hz (1.0% off, MATCH); 27.3 Hz → 30.00 Hz (9.9% off, MATCH); 33.8 Hz → 30.00 Hz (11.2% off)
 
 == H1 / Engine 3: Berry-phase coherence at N=36 (10,000 trials) ==
 coherent amplitude (fractal, N=36): 17.67   (index/whitepaper: 1 d.p.)
@@ -73,11 +74,11 @@ significant (p<0.05):    false   verdict: unvalidated
 
 == Engine 8: Sensitivity (±30%, 5 steps/direction) ==
 H1: 96.7% (robust; 29/30; baseline plausible; fragile: none)
-H2: 80.0% (moderate; 24/30; baseline falsified; fragile: pitchAngle 60%)
+H2: 26.7% (fragile; 8/30; baseline supported; fragile: pitchAngle 10%, maxM 20%, maxN 50%)
 H4: 100.0% (robust; 20/20; baseline consistent; fragile: none)
 H5: 55.0% (moderate; 11/20; baseline inconclusive; fragile: nProtofilaments 50%, alphaCritical 60%)
-H6: 100.0% (robust; 20/20; baseline plausible; fragile: none)
-overall robustness: 86.3% across 5   (index/whitepaper/README: 1 d.p.)
+H6: 100.0% (robust; 20/20; baseline inconclusive; fragile: none)
+overall robustness: 75.7% across 5   (index/whitepaper/README: 1 d.p.)
 (whitepaper §6.1 table: per-hypothesis %, nearest integer)
 
 == Engine 9: Alternative structures, N=36 (random: 10,000 trials) ==
@@ -95,10 +96,10 @@ fractal rank: #3 of 7; beats 3/4 alternatives; best alternative: Regular lattice
 verdict:                 implausible
 power per MT:            1.625e-13 W (162.50 fW)   (whitepaper §6.3)
 total MT power (1e5):    1.625e-8 W (16.25 nW)   (whitepaper §6.3)
-fraction of budget:      1625.000%   (whitepaper §6.3, index: "1625%", "16x")
-ATP/s needed:            3.01e+11  (6402.679% of neuron ATP)
+fraction of budget:      3996.238%   (whitepaper §6.3, index: "~4000%", "40x")
+ATP/s needed:            1.88e+11  (3996.238% of neuron ATP)
 kT/2 at 37C:             2.14e-21 J   (whitepaper §6.3)
-drag budget fraction:    14.511%
+drag budget fraction:    17.843%
 
 == Reproducibility ==
 H1 and H7 re-run with the same seed produced identical output: YES

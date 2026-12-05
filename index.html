@@ -86,7 +86,7 @@
         how the brain works. This simulator tests seven specific versions of that idea with real
         physics, and reports the ones that <em>failed</em>. One came back statistically
         insignificant. A plain regular structure outperformed the fancy &ldquo;fractal&rdquo; one.
-        Keeping the tubes actively ringing would cost a neuron roughly 16&times; its entire energy
+        Keeping the tubes actively ringing would cost a neuron roughly 40&times; its entire energy
         budget. It's a tool for sharpening the question, not a claim that the answer is yes.
       </p>
 
@@ -140,7 +140,7 @@
         <div class="panel-preview">
           <span class="panel-num">Panel 3</span>
           <h3>Temporal Cascade</h3>
-          <p>Filament-first firing sequence showing the ~250&mu;s lead time over the membrane ionic spike.</p>
+          <p>Filament-first firing sequence, annotated with the ~250&mu;s lead the paper reports. The model's own oscillators give a lead of about 80&mu;s.</p>
         </div>
         <div class="panel-preview">
           <span class="panel-num">Panel 4</span>
@@ -227,7 +227,7 @@
         </div>
         <div class="meta-card bad">
           <div class="meta-value">~4000%</div>
-          <div class="meta-label">Active oscillation requires ~40x a neuron's energy budget. Implausible &mdash; passive resonance only.</div>
+          <div class="meta-label">Active oscillation requires ~40x a neuron's energy budget. Implausible for active driving; a passive mechanism is not shown either.</div>
         </div>
       </div>
     </section>
@@ -237,7 +237,7 @@
       <h2 class="section-title">What This Means</h2>
       <p>The fractal resonance pattern described by Bandyopadhyay is <span class="highlight">mathematically real but not uniquely special</span>. Simpler ordered structures (like a regular lattice) can produce equal or greater coherent amplification. The specific triplet-of-triplet arrangement is not required: a plain regular lattice scores 22.9 against the fractal's 17.7.</p>
       <p>Stochastic resonance (H6), the effect where a specific amount of noise makes a weak signal easier to detect, <span class="highlight">is not demonstrated at this model's drive frequency</span>. We checked the test can see it: drive the same double well a hundred times more slowly and the textbook peak appears where Kramers' escape-rate theory puts it. At the model's own drive, from very little noise to a great deal, no frequency met the test's criterion of a peak at least three times a run with no signal at all.</p>
-      <p>The energy budget analysis provides a hard constraint: <span class="highlight">active MHz oscillation in microtubules is energetically implausible</span> (requiring ~40x a neuron's total power budget). Any valid mechanism must be passive. Whether thermal noise could drive it is a rate question (attempt frequency and barrier) the model does not answer.</p>
+      <p>The energy budget analysis provides a hard constraint: <span class="highlight">active MHz oscillation in microtubules is energetically implausible</span> (requiring ~40x a neuron's total power budget). That rules out active driving. It does not make a passive mechanism work: whether thermal noise could drive it is a rate question (attempt frequency and barrier) the model does not answer. A later re-check found that a tubulin dimer in water is overdamped at these frequencies (quality factor about 2&times;10<sup>&minus;5</sup> at 1 MHz), so a mechanical MHz ring is unlikely whether it is driven or passive.</p>
       <p>The Schumann resonance alignment (H7) &mdash; perhaps the most provocative claim &mdash; does not survive statistical scrutiny. Random fractal patterns match Schumann harmonics almost as well (p=0.183).</p>
 
       <div class="callout">
@@ -257,7 +257,7 @@
             <h3>Fractal Coherent Amplification</h3>
             <span class="verdict-badge plausible">Plausible</span>
           </div>
-          <p>Imagine 36 tuning forks. If they vibrate in random directions, they partly cancel out (like a crowd all talking at once &mdash; you get about 5x louder). If arranged in a specific pattern, they reinforce each other (like a choir singing in harmony &mdash; you get 36x louder). Our test found the fractal pattern does amplify the signal, but a simpler regular arrangement actually works slightly better. The nesting structure matters, but the specific fractal pattern is not uniquely optimal.</p>
+          <p>Imagine 36 tuning forks. If they vibrate in random directions, they partly cancel out (like a crowd all talking at once &mdash; you get about 5x louder). If they all vibrate perfectly in step, they reinforce each other (like a choir singing in unison &mdash; you get 36x louder). The fractal pattern gets about halfway there (17.7x), well above random, but a simpler regular arrangement actually works slightly better. The nesting structure matters, but the specific fractal pattern is not uniquely optimal.</p>
           <p class="hg-test"><strong>What we computed:</strong> Berry phase accumulation across 36 modes. Fractal = 17.7, regular lattice = 22.9, random average = 5.3, perfect alignment (all phases identical) = 36. Seed 20260906.</p>
         </div>
 
