@@ -21,7 +21,7 @@ None of those have been done, so the honest label stays 🟡. The value here is 
 
 ## Reproducibility
 
-Monte Carlo runs use a fixed seed (`20260906`, mulberry32, `DEFAULT_SEED` in `physics.js`); `node scripts/recompute-figures.mjs` reprints every figure the pages quote, and `docs/figures-20260906.txt` is the committed receipt.
+Monte Carlo runs use a fixed seed (`20260906`, mulberry32, `DEFAULT_SEED` in `physics.js`); `node scripts/recompute-figures.mjs` reprints every engine figure the pages quote (not the quoted literature numbers, the dt-halving check or the overdamping figure), and `docs/figures-20260906.txt` is the committed receipt.
 
 ## Quick Start
 

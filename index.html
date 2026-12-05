@@ -198,7 +198,7 @@
             <td class="hypo-id-col">H5</td>
             <td>Pitch Angle Optimality</td>
             <td><span class="verdict-badge inconclusive">Inconclusive</span></td>
-            <td>Peak at 4&deg;, 8&deg; from the actual 12&deg; pitch, and the position depends on the &alpha;<sub>critical</sub> parameter. Weakest robustness (55%).</td>
+            <td>Peak at 4&deg;, 8&deg; from the actual 12&deg; pitch, and the position depends on the &alpha;<sub>critical</sub> parameter. Only 55% robust under perturbation (H2 is lower still, 27%).</td>
           </tr>
           <tr>
             <td class="hypo-id-col">H6</td>
@@ -237,7 +237,7 @@
       <h2 class="section-title">What This Means</h2>
       <p>The fractal resonance pattern described by Bandyopadhyay is <span class="highlight">mathematically real but not uniquely special</span>. Simpler ordered structures (like a regular lattice) can produce equal or greater coherent amplification. The specific triplet-of-triplet arrangement is not required: a plain regular lattice scores 22.9 against the fractal's 17.7.</p>
       <p>Stochastic resonance (H6), the effect where a specific amount of noise makes a weak signal easier to detect, <span class="highlight">is not demonstrated at this model's drive frequency</span>. We checked the test can see it: drive the same double well a hundred times more slowly and the textbook peak appears where Kramers' escape-rate theory puts it. At the model's own drive, from very little noise to a great deal, no frequency met the test's criterion of a peak at least three times a run with no signal at all.</p>
-      <p>The energy budget analysis provides a hard constraint: <span class="highlight">active MHz oscillation in microtubules is energetically implausible</span> (requiring ~40x a neuron's total power budget). That rules out active driving. It does not make a passive mechanism work: whether thermal noise could drive it is a rate question (attempt frequency and barrier) the model does not answer. A later re-check found that a tubulin dimer in water is overdamped at these frequencies (quality factor about 2&times;10<sup>&minus;5</sup> at 1 MHz), so a mechanical MHz ring is unlikely whether it is driven or passive.</p>
+      <p>The energy budget analysis provides a hard constraint: <span class="highlight">active MHz oscillation in microtubules is energetically implausible</span> (requiring ~40x a neuron's total power budget). That rules out active driving in the modelled case (1 MHz switching of 1% of dimers in 10<sup>5</sup> microtubules of 1 &micro;m, at the stated energy per switch); other active schemes are not tested. It does not make a passive mechanism work: whether thermal noise could drive it is a rate question (attempt frequency and barrier) the model does not answer. A later re-check found that a tubulin dimer in water is overdamped at these frequencies (quality factor about 2&times;10<sup>&minus;5</sup> at 1 MHz), so a mechanical MHz ring is unlikely whether it is driven or passive.</p>
       <p>The Schumann resonance alignment (H7) &mdash; perhaps the most provocative claim &mdash; does not survive statistical scrutiny. Random fractal patterns match Schumann harmonics almost as well (p=0.183).</p>
 
       <div class="callout">
@@ -297,7 +297,7 @@
             <h3>Pitch Angle Optimality</h3>
             <span class="verdict-badge inconclusive">Inconclusive</span>
           </div>
-          <p>Microtubules have a specific twist angle (~12 degrees). Is this angle special? We swept from 0 to 45 degrees and found a peak at 4 degrees, 8 degrees off the real pitch &mdash; and the peak position depends on a free parameter we can tune. With different parameter choices, the peak moves. This is the least robust result (55% stability under perturbation).</p>
+          <p>Microtubules have a specific twist angle (~12 degrees). Is this angle special? We swept from 0 to 45 degrees and found a peak at 4 degrees, 8 degrees off the real pitch &mdash; and the peak position depends on a free parameter we can tune. With different parameter choices, the peak moves. It holds in only 55% of perturbed runs, the second least robust result after H2 (27%).</p>
           <p class="hg-test"><strong>What we computed:</strong> Berry phase resonance condition and coupling efficiency vs. pitch angle from 0&deg; to 45&deg;. Peak at 4.0&deg; (8&deg; from the 12&deg; pitch), sensitive to &alpha;<sub>critical</sub> = 15&deg;.</p>
         </div>
 
