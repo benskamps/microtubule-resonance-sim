@@ -1,0 +1,33 @@
+{
+ "id": "MT-001",
+ "claim": "At clinical isoflurane (<= 0.3 mM free aqueous; our upper-bound occupancy 4 % of dimers) the tryptophan-superradiance model predicts no detectable change in microtubule Trp quantum yield: Delta QY = -0.006 pp, interval [-0.02, +0.01] pp (40-spiral interval [-0.016, +0.001]; all 8 named Trp residues at 10 spirals -0.017 to +0.005). Direction: none resolvable (slightly negative). Gamma_max, not measured by the assay, falls 2-4 % at 40 spirals under room-temperature disorder.",
+ "tag": "Speculative",
+ "model": "PG-023 Celardo 2019 Table A1 lattice, full retarded kernels, box disorder W = 200 cm^-1, Babcock 2024 Eq. 2 thermal QY at 298 K, gamma_nr = 0.0193 cm^-1; binding as +200 cm^-1 shift, +/-200 cm^-1 extra disorder, or dipole x 0.9 at one Trp per occupied dimer",
+ "prereg_sha256": "c808f15897233a91a3f5e4ce32cfbce5035e2f47bb7b5ce162536c5405255338",
+ "locked_utc": "2026-12-05T03:33:02Z (commit c79ba3d, pushed before any graded run)",
+ "experiment": "Repeat of Babcock et al. 2024 (J. Phys. Chem. B, doi 10.1021/acs.jpcb.3c07936) steady-state Trp quantum-yield assay on taxol-stabilised microtubules, 280 nm excitation, with isoflurane at 0.1-0.3 mM and a matched control; proposed as Prediction 3 in Echternach, Front. Mol. Biosci. 13 (2026), doi 10.3389/fmolb.2026.1840116. Babcock et al.'s corresponding author is P. Kurian, Quantum Biology Laboratory, Howard University (Kurian lab or any replicator).",
+ "measurement": "Microtubule Trp QY with and without anaesthetic, five solutions per condition as in Babcock et al. (MT QY 17.6 +/- 2.1 %), plus fluorescence lifetime to separate radiative from non-radiative change",
+ "expected": {
+  "direction": "no detectable change",
+  "size_pp": -0.006,
+  "interval_pp": [
+   -0.02,
+   0.01
+  ],
+  "assay_error_pp": 2.1
+ },
+ "falsified_if": "A reproducible change in microtubule Trp QY larger than 1.0 pp absolute, of either sign, at <= 0.3 mM isoflurane, that tracks dose, reverses on washout, is absent for free Trp and unpolymerised tubulin, and shows in the radiative rate. That would have to come from outside this model (it cannot come from binding acting as extra disorder or a dipole shift at Trp sites). A reduction of that kind is what Echternach's hypothesis predicts.",
+ "check_again": "2027-06-05",
+ "graders": [
+  "codex",
+  "deepseek"
+ ],
+ "grading_status": "pending: self-graded so far (Claude); outside grading needs Ben's PC",
+ "misses_so_far": [],
+ "prereg_misses": [
+  "P7: site choice was predicted not to matter; 6-7 of 8 named residues fall outside the random-site null band at clinical dose (all within -0.017 to +0.005 pp)"
+ ],
+ "record": "https://github.com/benskamps/alienmath/blob/claude/project-thread-5hvgqy/proving_ground/runs/PG-023-microtubule/anaesthetic-2026-12-05/RESULTS.md",
+ "issued_utc": "2026-12-05",
+ "prereg_file": "https://github.com/benskamps/alienmath/blob/c79ba3d2b227cd3acd67a505d2a854fcda232af3/proving_ground/runs/PG-023-microtubule/anaesthetic-2026-12-05/PREREG.md"
+}
