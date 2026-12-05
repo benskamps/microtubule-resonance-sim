@@ -128,7 +128,7 @@ line('== Engine 10: Energy budget (1 MHz, 1% active dimers) — deterministic ==
 line(`verdict:                 ${e10.verdict}`);
 line(`power per MT:            ${e10.energetics.powerPerMT_watts.toExponential(3)} W (${e10.energetics.powerPerMT_label})   (whitepaper §6.3)`);
 line(`total MT power (1e5):    ${e10.energetics.totalMTPower_watts.toExponential(3)} W (${e10.energetics.totalMTPower_label})   (whitepaper §6.3)`);
-line(`fraction of budget:      ${e10.energetics.budgetFraction}   (whitepaper §6.3, index: "1625%", "16x")`);
+line(`fraction of budget:      ${e10.energetics.budgetFraction}   (whitepaper §6.3, index: "~4000%", "40x")`);
 line(`ATP/s needed:            ${e10.energetics.ATPperSecond}  (${e10.energetics.ATPbudgetFraction} of neuron ATP)`);
 line(`kT/2 at 37C:             ${e10.thermal.thermalEnergyPerMode_J} J   (whitepaper §6.3)`);
 line(`drag budget fraction:    ${e10.dissipation.dragBudgetFraction}`);
