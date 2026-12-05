@@ -23,12 +23,12 @@
  },
  "check_again": "2027-06-05",
  "graders": [
+  "codex gpt-6.2-astra (missed: Q1, Q2, Q4, Q7; P7 null double-count fixed, verdicts unchanged)",
   "deepseek (held)",
   "kimi (missed: Q4)",
-  "codex (not run: usage limit)",
-  "antigravity (not run: blocked on PC)"
+  "antigravity (not run)"
  ],
- "grading_status": "outside: DeepSeek V4 Pro held, Kimi K3.1 Pro missed (Q4, now amended); no file reader has checked grade.py vs PREREG (Q7)",
+ "grading_status": "outside: Codex (file reader) missed, DeepSeek held, Kimi missed. Every review point has a response in the run's RESULTS.md; none changed a preregistered grade.",
  "misses_so_far": [],
  "prereg_misses": [
   "P7: site choice was predicted not to matter; 6-7 of 8 named residues fall outside the random-site null band at clinical dose (all within -0.017 to +0.005 pp)"
@@ -44,7 +44,8 @@
    "changes": [
     "falsified_if split into claim vs model (Kimi K3.1 Pro, Q4: a reversible QY change through gamma_nr would refute the no-change prediction while escaping the issued rule).",
     "Occupancy: f = 0.04 rests on docking scores, not measured binding (Kimi Q2). The claim does not depend on it: at saturation (one bound molecule per dimer) the largest predicted change is -0.34 pp (dipole model) and -0.04 pp for energy-shift models, all under the 1 pp threshold.",
-    "Dipole model: the x0.9 factor is assumed and changes G_ii, so the tr G = N sum rule does not cover it (Kimi, DeepSeek). Its effect is single-site arithmetic, about -0.19 f/8 relative in <Gamma>_T (prereg P4, hit: -0.33 pp at f = 1)."
+    "Dipole model: the x0.9 factor is assumed and changes G_ii, so the tr G = N sum rule does not cover it (Kimi, DeepSeek). Its effect is single-site arithmetic, about -0.19 f/8 relative in <Gamma>_T (prereg P4, hit: -0.33 pp at f = 1).",
+    "Named-residue spread at clinical dose (10 spirals, Delta QY in pp; prereg P7 required naming it, Codex Q6): energy-shift model from beta-W346 -0.0081 to alpha-W21 +0.0050; dipole model from beta-W346 -0.0168 to alpha-W21 -0.0091. All residues listed in the run's RESULTS.md."
    ]
   }
  ]
